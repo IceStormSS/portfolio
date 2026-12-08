@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тиша — курс керованої медитації</title>
+<meta name="description" content="Міні-курс «Перший крок до медитації»: 7 коротких уроків, аудіопрактики та робочий зошит. Без езотерики, українською.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;--ink:#16121F;--soft:#4b4560;--purple:#A970FF;--lime:#B6FF4A;--deep:#3A1B8F;
+  --card:#F4EEFF;--line:#E2D6FA;--wrap:1180px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 19px/1.55 "Roboto Condensed",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,.logo,.btn,.tape,.big-q{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-weight:700;line-height:.95}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+[id]{scroll-margin-top:88px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* header */
+header.nav{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-size:30px;text-transform:none;letter-spacing:-.02em;text-decoration:none;font-weight:500}
+nav{display:flex;gap:30px}
+nav a{text-decoration:none;color:var(--purple);font-size:18px;font-weight:700}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* hero */
+.hero{background:var(--purple);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:34px;padding-top:56px;padding-bottom:56px}
+h1{line-height:.86;font-size:clamp(58px,10vw,148px);letter-spacing:-.01em}
+h1 .o{display:block;color:transparent;-webkit-text-stroke:3px var(--lime)}
+h1 .f{display:block;color:var(--lime)}
+.hero-copy p{color:#fff;font-size:clamp(18px,1.9vw,24px);line-height:1.25;max-width:26ch;margin:24px 0 30px;font-weight:700}
+.hero-copy p b{color:var(--lime);font-weight:700}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:#fff;font-size:15px;letter-spacing:.02em}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime)}
+.btn{display:inline-block;background:var(--lime);color:#16121F;padding:17px 36px;text-decoration:none;font-size:20px;border-radius:4px;border:0;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:#fff}
+.btn.dark{background:#16121F;color:var(--lime)}
+.btn.dark:hover{background:#fff;color:#16121F}
+
+/* collage */
+.collage{position:relative;min-height:520px;z-index:1}
+.photo-main{position:absolute;inset:0 44px 26px 0;transform:rotate(-2deg);border:12px solid #fff;background:var(--purple);overflow:hidden;box-shadow:20px 20px 0 rgba(58,27,143,.35)}
+.photo-main img{width:100%;height:100%;object-fit:cover;object-position:52% 62%;filter:grayscale(1) sepia(1) saturate(4.2) hue-rotate(215deg) brightness(1.18) contrast(1.05)}
+.photo-small{position:absolute;right:-4px;bottom:-6px;width:46%;aspect-ratio:4/5;transform:rotate(6deg);border:8px solid #fff;overflow:hidden;box-shadow:10px 10px 0 rgba(22,18,31,.25);background:#ddd;z-index:2}
+.photo-small img{width:100%;height:100%;object-fit:cover}
+.tape{position:absolute;top:18px;left:-14px;background:#111;color:var(--lime);font-size:20px;letter-spacing:.04em;padding:8px 16px;transform:rotate(-8deg);z-index:3}
+.spark{position:absolute;top:-26px;right:6px;width:78px;height:78px;color:var(--lime);transform:rotate(12deg);z-index:3}
+.photo-cap{position:absolute;left:14px;bottom:14px;z-index:2;background:#111;color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;white-space:nowrap}
+
+/* sections */
+section{padding:86px 0}
+h2{font-size:clamp(38px,5.4vw,74px);line-height:.94;margin-bottom:20px}
+h2 span{color:var(--purple)}
+.lead{font-size:20px;color:var(--soft);max-width:62ch}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:390px 1fr;gap:54px;align-items:start}
+.course{background:var(--purple);aspect-ratio:1;position:relative;display:grid;align-content:center;padding:26px;overflow:hidden}
+.course .o{font:700 42px/1.08 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2px var(--lime);text-transform:uppercase}
+.course .f{font:700 42px/1.08 Oswald,sans-serif;color:var(--lime);text-transform:uppercase;margin-top:10px}
+.course .tape{top:auto;bottom:22px;left:16px;right:auto;transform:rotate(-6deg);font-size:18px;position:absolute}
+.intro p{margin-bottom:18px;color:var(--soft)}
+.intro p strong,.intro p a{color:var(--purple);font-weight:700}
+.intro .quote{font:700 26px/1.2 Oswald,sans-serif;color:var(--ink);text-transform:none;margin-top:24px;padding-left:18px;border-left:6px solid var(--lime)}
+
+/* author */
+.author{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.author .wrap{display:grid;grid-template-columns:330px 1fr;gap:54px;align-items:center}
+.author-photo{position:relative}
+.author-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border:3px solid var(--purple);transform:rotate(-2deg);box-shadow:14px 14px 0 var(--purple)}
+.author .role{color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px;margin-bottom:10px}
+.author h2{font-size:clamp(30px,4vw,52px)}
+.author p{color:var(--soft);margin-top:14px}
+.author .sig{font:700 26px Oswald,sans-serif;color:var(--purple);margin-top:20px;text-transform:none}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.who div{background:var(--card);padding:28px;border-left:8px solid var(--purple)}
+.who h3{font-size:24px;margin-bottom:8px}
+.who p{color:var(--soft);font-size:17px}
+
+/* program */
+.prog{background:var(--purple);color:#fff;overflow:hidden}
+.prog h2{color:var(--lime)}
+.prog-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start}
+.lessons{list-style:none;padding:0;counter-reset:l}
+.lessons li{counter-increment:l;display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:baseline;border-top:2px solid rgba(255,255,255,.35);padding:18px 0}
+.lessons li:before{content:counter(l);font:700 44px Oswald,sans-serif;color:var(--lime)}
+.lessons b{font:700 23px Oswald,sans-serif;text-transform:uppercase}
+.lessons span{font-size:15px;opacity:.85;white-space:nowrap}
+.prog-media{position:sticky;top:100px;transform:rotate(2deg);border:10px solid #fff;box-shadow:16px 16px 0 rgba(22,18,31,.3)}
+.prog-media img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.prog-media figcaption{background:#fff;color:var(--ink);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;font-weight:700}
+
+/* get */
+.get{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.get div{background:var(--lime);color:#16121F;padding:30px}
+.get h3{font-size:28px;margin-bottom:10px;line-height:1.06}
+.get p{font-size:17px}
+
+/* quote band */
+.band{position:relative;background:#16121F;color:#fff;padding:100px 24px;text-align:center;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.1);opacity:.45}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,27,143,.85),rgba(22,18,31,.75))}
+.band blockquote{position:relative;z-index:2;font:700 clamp(30px,4.4vw,58px)/1.06 Oswald,sans-serif;text-transform:uppercase;max-width:22ch;margin:0 auto}
+.band blockquote span{color:var(--lime)}
+.band cite{position:relative;z-index:2;display:block;margin-top:22px;font-style:normal;color:#D9C8FF;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.rev blockquote{border:2px solid var(--purple);padding:28px;font-size:20px;display:flex;flex-direction:column;justify-content:space-between}
+.rev cite{display:flex;align-items:center;gap:12px;margin-top:18px;font-style:normal;color:var(--purple);font-weight:700}
+.rev cite i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lime);color:#16121F;font:700 15px Oswald,sans-serif;font-style:normal}
+.rev cite small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+
+/* buy */
+.buy{background:var(--purple);text-align:center;position:relative;overflow:hidden}
+.buy::before,.buy::after{content:"";position:absolute;border:2px solid rgba(182,255,74,.5);border-radius:50%}
+.buy::before{width:420px;height:420px;left:-160px;top:-160px}
+.buy::after{width:520px;height:520px;right:-200px;bottom:-240px}
+.buy .wrap{position:relative;z-index:1}
+.buy h2{color:#fff;font-size:clamp(32px,4.6vw,64px)}
+.price{font:700 clamp(76px,13vw,168px)/1 Oswald,sans-serif;color:var(--lime);margin-bottom:6px}
+.buy p{color:#fff;max-width:38ch;margin:0 auto 28px;font-size:22px}
+.buy small{display:block;color:#EDE3FF;font-size:14px;margin-top:16px}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:22px 0;max-width:880px}
+summary{cursor:pointer;font:700 24px Oswald,sans-serif;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--purple);font-size:30px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--soft);max-width:70ch}
+
+/* footer */
+footer{background:#16121F;color:#b9aed3;padding:40px 0;font-size:16px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--lime);text-decoration:none}
+footer small{flex-basis:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:12px;color:#8f83ab}
+
+@media(max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:56px}
+  .collage{min-height:520px;max-width:560px;margin:10px auto 0;width:100%}
+  .intro .wrap,.author .wrap{grid-template-columns:1fr;gap:34px}
+  .course{max-width:390px}
+  .prog-grid{grid-template-columns:1fr}
+  .prog-media{max-width:420px;position:static}
+  .author-photo{max-width:330px}
+  .get{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){nav{display:none}}
+@media(max-width:620px){
+  .get{grid-template-columns:1fr}
+  body{font-size:18px}
+  h1{font-size:56px;line-height:.94}
+  h1 .o{-webkit-text-stroke-width:2px}
+  section{padding:64px 0}
+  .collage{min-height:420px}
+  .photo-main{inset:0 26px 22px 0;border-width:9px}
+  .photo-cap{font-size:9px;left:9px;bottom:9px;padding:5px 8px}
+  .photo-small{border-width:6px}
+  .spark{width:56px;height:56px;top:-18px}
+  .course .o,.course .f{font-size:34px}
+  .lessons li{grid-template-columns:48px 1fr;gap:12px}
+  .lessons span{grid-column:2}
+  .rev blockquote{font-size:18px}
+  .price{font-size:80px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Тиша</a>
+    <nav>
+      <a href="#kurs">Про курс</a>
+      <a href="#prohrama">Програма</a>
+      <a href="#vidhuky">Відгуки</a>
+      <a href="#kupyty">Придбати</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1><span class="o">Керована</span><span class="f">медитація</span></h1>
+        <p>Практичні знання для людини, яка хоче покращити якість життя через медитацію та дихальні практики <b>вже сьогодні.</b></p>
+        <a class="btn dark" href="#kupyty">Почати курс</a>
+        <div class="hero-meta">
+          <span>7 коротких уроків</span>
+          <span>10–15 хвилин на день</span>
+          <span>Без езотерики</span>
+        </div>
+      </div>
+      <div class="collage" aria-label="Колаж: людина медитує на природі">
+        <div class="photo-main">
+          <img src="img/med-hero.jpg" alt="Чоловік сидить із заплющеними очима та складеними долонями" fetchpriority="high">
+          <span class="photo-cap">Тут і зараз</span>
+        </div>
+        <div class="photo-small">
+          <img src="img/med-nature.jpg" alt="Жінка сидить на краю скелі над туманною долиною">
+        </div>
+        <div class="tape">Міні-курс</div>
+        <svg class="spark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M50 0c2 26 22 46 48 50-26 2-46 22-50 48-2-26-22-46-48-50 26-2 46-22 50-48Z" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro" id="kurs">
+    <div class="wrap">
+      <div class="course">
+        <div class="o">Перший крок</div>
+        <div class="f">до медитації</div>
+        <div class="tape">7 уроків</div>
+      </div>
+      <div>
+        <h2>Про <span>курс</span></h2>
+        <p>Не знаєте, як почати медитувати? Міні-курс <a href="#kupyty">«Перший крок до медитації»</a> — це інструкція, яка допоможе це зробити.</p>
+        <p>У коротких відео-уроках ми говоримо про те, як почати медитувати без дискомфорту й роздратування. Ми створили якісну інструкцію українською мовою, де простими словами пояснили, як позбутись тригерів, не відволікатись на сусідів, позбутись тілесного дискомфорту чи нав’язливих думок і почати правильно дихати.</p>
+        <p>Навчившись керувати своєю медитацією, ви захочете робити це все частіше, і згодом медитація стане вашою <strong>необхідною звичкою.</strong></p>
+        <p class="quote">«Медитація — це не про порожню голову. Це про те, щоб помічати, що в ній відбувається».</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="author">
+    <div class="wrap">
+      <div class="author-photo">
+        <img src="img/med-senior.jpg" alt="Авторка курсу медитує на березі">
+      </div>
+      <div>
+        <div class="role">Хто веде курс</div>
+        <h2>Олена Кравчук</h2>
+        <p>Викладаю медитацію та дихальні практики сім років, веду регулярні групи офлайн і онлайн. Мій підхід — без містики: тіло, увага й маленькі щоденні кроки.</p>
+        <p>Цей курс я зібрала з питань, які найчастіше ставлять новачки: «не можу перестати думати», «болить спина», «немає часу».</p>
+        <div class="sig">Олена · авторка курсу</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:70px">
+    <div class="wrap">
+      <h2>Для кого <span>цей курс</span></h2>
+      <div class="who">
+        <div><h3>Для новачків</h3><p>Ніколи не медитували й не знаєте, з чого почати.</p></div>
+        <div><h3>Для перевтомлених</h3><p>Хочете менше тривоги і краще засинати.</p></div>
+        <div><h3>Для зайнятих</h3><p>Практики займають від 10 хвилин на день.</p></div>
+        <div><h3>Для скептиків</h3><p>Без езотерики: лише дихання, увага й проста логіка.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prog" id="prohrama">
+    <div class="wrap prog-grid">
+      <div>
+        <h2>Програма курсу</h2>
+        <ol class="lessons">
+          <li><b>Як влаштована медитація</b><span>8 хв</span></li>
+          <li><b>Поза, місце й час</b><span>10 хв</span></li>
+          <li><b>Правильне дихання</b><span>12 хв</span></li>
+          <li><b>Що робити з думками</b><span>12 хв</span></li>
+          <li><b>Дискомфорт у тілі</b><span>10 хв</span></li>
+          <li><b>Шум і відволікання</b><span>9 хв</span></li>
+          <li><b>Звичка на кожен день</b><span>15 хв</span></li>
+        </ol>
+      </div>
+      <figure class="prog-media">
+        <img src="img/med-author.jpg" alt="Жінка сидить у позі для медитації">
+        <figcaption>Практика · онлайн та офлайн</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Що ви <span>отримаєте</span></h2>
+      <div class="get">
+        <div><h3>7 відео-уроків</h3><p>Короткі пояснення простими словами, без води.</p></div>
+        <div><h3>Аудіопрактики</h3><p>Керовані медитації, які можна слухати в навушниках.</p></div>
+        <div><h3>Робочий зошит</h3><p>PDF із вправами та щоденником звички на 21 день.</p></div>
+        <div><h3>Доступ назавжди</h3><p>Дивіться в зручний час на телефоні чи комп’ютері.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <img src="img/med-group.jpg" alt="Жінка медитує на березі моря" loading="eager">
+    <blockquote>Спокій — це <span>навичка</span>, а не характер</blockquote>
+    <cite>Олена Кравчук · авторка курсу</cite>
+  </div>
+
+  <section id="vidhuky">
+    <div class="wrap">
+      <h2>Відгуки <span>учасників</span></h2>
+      <div class="rev">
+        <blockquote>Через два тижні я вперше за довгий час заснула без телефона.
+          <cite><i>О</i><span>Олена<small>пройшла курс улітку</small></span></cite>
+        </blockquote>
+        <blockquote>Нарешті пояснили, що робити з думками, які не зупиняються.
+          <cite><i>М</i><span>Максим<small>початківець</small></span></cite>
+        </blockquote>
+        <blockquote>Короткі уроки легко вписати в ранок перед роботою.
+          <cite><i>І</i><span>Ірина<small>практикує 3 місяці</small></span></cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="buy" id="kupyty">
+    <div class="wrap">
+      <h2>Курс «Перший крок до медитації»</h2>
+      <div class="price">990 ₴</div>
+      <p>7 уроків, аудіопрактики та робочий зошит. Доступ назавжди.</p>
+      <a class="btn" href="mailto:hello@example.com">Купити курс</a>
+      <small>Оплата карткою · повернення протягом 14 днів</small>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Часті <span>питання</span></h2>
+      <div style="margin-top:24px">
+        <details><summary>Чи потрібен досвід?</summary><p>Ні, курс розрахований на тих, хто починає з нуля.</p></details>
+        <details><summary>Скільки часу потрібно на день?</summary><p>Від 10 до 15 хвилин. Уроки можна проходити у власному темпі.</p></details>
+        <details><summary>Що, якщо курс мені не підійде?</summary><p>Напишіть нам протягом 14 днів, і ми повернемо кошти.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Тиша, демо-сайт</span>
+    <span><a href="mailto:hello@example.com">hello@example.com</a></span>
+    <small>Фото: Unsplash / Wikimedia Commons (вільні ліцензії). Демонстраційний макет для портфоліо.</small>
+  </div>
+</footer>
+
+</body>
+</html>

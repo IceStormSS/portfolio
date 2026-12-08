@@ -1,0 +1,409 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>РУХ — фітнес-клуб і школа тренерів</title>
+<meta name="description" content="Фітнес-клуб РУХ: тренажерний зал, функціональні та групові тренування, персональні тренери і школа фітнес-інструкторів.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0A0A0B;--panel:#131315;--line:#2A2A2E;--ink:#F3F1EE;--mute:#9A9A9F;--red:#FF1F1F;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,.logo,.btn,nav a,.big,.ticker{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:.01em;line-height:.98}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+[id]{scroll-margin-top:90px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 4vw}
+
+/* header */
+.bar{height:8px;background:#4a2a30}
+header.nav{display:flex;align-items:center;gap:28px;padding:18px 3vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,10,11,.93);backdrop-filter:blur(10px);z-index:20}
+.logo{font-size:28px;text-decoration:none;white-space:nowrap;line-height:1}
+.logo b{color:var(--red)}
+.logo small{display:block;font:400 9px "JetBrains Mono",monospace;letter-spacing:.22em;color:var(--mute);margin-top:4px}
+header.nav nav{display:flex;gap:24px;margin:0 auto}
+nav a{font-weight:600;font-size:12px;text-decoration:none;letter-spacing:.08em;color:#D7D7DB}
+nav a:hover{color:var(--red)}
+.tel{font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;letter-spacing:.06em;padding:16px 34px;text-decoration:none;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);border:0;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:#fff;color:var(--red)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:640px;border-bottom:1px solid var(--line);position:relative}
+.hero-copy{padding:7vw 3vw 4vw 9vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.crumb{display:flex;align-items:center;gap:14px;color:var(--red);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:26px}
+.crumb::before{content:"";width:42px;height:1px;background:var(--red)}
+.hero h1{font-size:clamp(38px,6.2vw,92px);line-height:.92;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-copy p{max-width:46ch;margin:28px 0 32px;color:#C9C9CE;font-size:16px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:46px;border:1px solid var(--line);background:rgba(19,19,21,.75);max-width:640px}
+.hero-stats div{flex:1 1 150px;padding:20px 22px;border-right:1px solid var(--line)}
+.hero-stats div:last-child{border:0}
+.hero-stats b{display:block;font:700 34px/1 Oswald,sans-serif;color:var(--red)}
+.hero-stats span{font-size:11px;color:var(--mute);letter-spacing:.04em}
+.hero-media{position:relative;overflow:hidden;min-height:100%}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.12)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.72) 14%,rgba(10,10,11,.08) 52%,rgba(255,31,31,.45) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
+.hero-media .ring{position:absolute;left:7%;top:12%;width:46px;height:46px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);z-index:2;font-size:18px;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,31,31,.45)}50%{box-shadow:0 0 0 12px rgba(255,31,31,0)}}
+.hero-media .stamp{position:absolute;right:4vw;bottom:5vw;z-index:2;color:#fff;font:700 12px/1.3 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.18em;text-align:right;opacity:.85}
+
+/* ticker */
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-size:15px;letter-spacing:.14em;padding:12px 0}
+.ticker-track{display:inline-flex;gap:0;animation:tick 30s linear infinite}
+.ticker span{padding:0 26px}
+.ticker span::after{content:"×";margin-left:52px;opacity:.55}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:7vw 9vw 7vw 9vw}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+h2{font-size:clamp(30px,4.4vw,62px);line-height:.95;max-width:18ch}
+.sub{color:var(--mute);margin-top:14px;font-size:14px;max-width:58ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+.two p+p{margin-top:16px}
+.two p{color:#C9C9CE;font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:32px;border-top:2px solid var(--red)}
+.panel h3{font-size:18px;margin-bottom:16px}
+.panel ul{list-style:none;padding:0;color:#C9C9CE;font-size:14px}
+.panel li{padding:8px 0;border-bottom:1px solid var(--line)}
+.panel li:before{content:"+ ";color:var(--red)}
+
+/* about photo */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;align-items:center}
+.about-photo{position:relative}
+.about-photo img{width:100%;height:520px;object-fit:cover;filter:grayscale(.35) contrast(1.05)}
+.about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,31,31,.22),transparent 55%)}
+.about-photo .tagline{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;padding:14px 22px;font:700 14px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;z-index:2}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:32px 26px;min-height:220px;transition:background .15s;position:relative}
+.card:hover{background:var(--panel)}
+.card .tag{display:block;color:var(--red);font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:30px}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:var(--mute);font-size:13px}
+
+/* school banner */
+.school{position:relative;color:#fff;padding:9vw 9vw;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.school-bg{position:absolute;inset:0;z-index:0}
+.school-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:grayscale(1) contrast(1.15)}
+.school-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.97) 0%,rgba(10,10,11,.9) 32%,rgba(10,10,11,.45) 62%,rgba(255,31,31,.5) 100%)}
+.school .wrap{position:relative;z-index:1;padding:0}
+.school h2{font-size:clamp(34px,5.4vw,80px);max-width:22ch;line-height:.95}
+.school h2 span{color:var(--red)}
+.school p{max-width:52ch;color:#D2D2D7;margin:24px 0 30px;font-size:15px}
+.back{display:inline-flex;align-items:center;gap:12px;margin-bottom:26px;background:#1b1b1e;border:1px solid #34343a;color:#fff;text-decoration:none;padding:12px 20px;font:600 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.back:hover{background:var(--red);border-color:var(--red)}
+
+/* schedule */
+.sched{overflow-x:auto;border:1px solid var(--line)}
+.swipe{display:none;color:var(--red);white-space:nowrap}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:14px}
+th,td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left}
+th{font:600 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;background:var(--panel)}
+td:first-child{color:var(--red)}
+tr:hover td{background:rgba(255,31,31,.04)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.coach{position:relative}
+.coach .ph{aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;background:#111}
+.coach img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .3s,transform .4s}
+.coach:hover img{filter:grayscale(.15) contrast(1.05);transform:scale(1.04)}
+.coach h3{font-size:18px;margin-bottom:4px}
+.coach span{color:var(--mute);font-size:12px}
+.coach .num{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font:700 11px Oswald,sans-serif;padding:4px 8px;letter-spacing:.1em}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.plan{border:1px solid var(--line);padding:32px 28px;background:var(--panel)}
+.plan.hot{border-color:var(--red);background:linear-gradient(180deg,rgba(255,31,31,.16),var(--panel))}
+.plan .tag{color:var(--mute);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.plan.hot .tag{color:var(--red)}
+.plan .big{font-size:40px;margin:14px 0 18px}
+.plan ul{list-style:none;padding:0;margin-bottom:26px;color:#C9C9CE;font-size:13px}
+.plan li{padding:8px 0;border-bottom:1px solid var(--line)}
+.plan li:before{content:"+ ";color:var(--red)}
+
+/* form */
+.field{display:block;width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;padding:16px;margin-bottom:14px}
+.field::placeholder{color:var(--mute)}
+.field:focus{outline:0;border-color:var(--red)}
+#ok{display:none;color:var(--red);margin-top:14px;font-size:13px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0;max-width:860px}
+summary{cursor:pointer;font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:#C9C9CE;font-size:14px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:46px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;color:var(--mute);font-size:12px}
+footer a{color:#fff;text-decoration:none}
+footer .credits{flex-basis:100%;border-top:1px solid var(--line);padding-top:16px;font-size:11px}
+
+@media(max-width:1000px){
+  header.nav nav,.tel{display:none}
+  header.nav .btn{margin-left:auto}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:8vw 6vw 6vw}
+  .hero-media{min-height:420px}
+  .hero-media img{object-position:50% 20%}
+  .two,.about{grid-template-columns:1fr;gap:34px}
+  section,.school{padding-left:6vw;padding-right:6vw}
+  .about-photo img{height:380px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .team{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  .cards,.team{grid-template-columns:1fr}
+  .card{min-height:0;padding:26px 22px}
+  .hero-copy{padding:44px 5vw 40px}
+  .hero h1{font-size:36px}
+  .hero-copy p{font-size:14px}
+  .hero-stats{margin-top:32px}
+  .hero-media{min-height:360px}
+  section{padding:60px 5vw}
+  .school{padding:70px 5vw}
+  .plan .big{font-size:34px}
+}
+@media(max-width:700px){.swipe{display:inline-block;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar"></div>
+<header class="nav">
+  <a class="logo" href="#top">РУ<b>Х</b><small>ФІТНЕС-КЛУБ</small></a>
+  <nav>
+    <a href="#club">Клуб</a>
+    <a href="#napryamy">Напрями</a>
+    <a href="#shkola">Школа</a>
+    <a href="#rozklad">Розклад</a>
+    <a href="#treneri">Тренери</a>
+    <a href="#tsiny">Ціни</a>
+  </nav>
+  <a class="tel" href="tel:+380000000000">(000) 000-00-00</a>
+  <a class="btn" href="#zapys">Гостьовий візит</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="crumb">Головна / Клуб</div>
+      <h1>Фітнес-клуб, де хочеться <em>повертатись</em></h1>
+      <p>1 200 м² простору: зал вільних ваг, функціональна зона, групові студії та персональні тренери. Перший візит безкоштовний, без зобов’язань.</p>
+      <div><a class="btn" href="#zapys">Записатися на візит</a></div>
+      <div class="hero-stats">
+        <div><b>1200</b><span>м² простору</span></div>
+        <div><b>18</b><span>тренерів у команді</span></div>
+        <div><b>60+</b><span>занять на тиждень</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="img/fit-hero.jpg" alt="Дівчина тренується з резинкою у спортзалі" fetchpriority="high">
+      <div class="ring" aria-hidden="true">↓</div>
+      <div class="stamp">Сила · Витривалість<br>Рух</div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Силові тренування</span><span>Функціонал</span><span>Кардіо</span><span>Йога</span><span>Мобільність</span><span>Школа тренерів</span>
+      <span>Силові тренування</span><span>Функціонал</span><span>Кардіо</span><span>Йога</span><span>Мобільність</span><span>Школа тренерів</span>
+    </div>
+  </div>
+
+  <section id="club">
+    <div class="wrap about">
+      <div class="about-photo">
+        <img src="img/fit-gym.jpg" alt="Штанга на підлозі у тренажерному залі">
+        <div class="tagline">Відкрито щодня 07:00–23:00</div>
+      </div>
+      <div>
+        <h2>Про клуб</h2>
+        <p style="color:#C9C9CE;margin-top:22px">РУХ відкрився як простір для тих, кому нудно в звичайних залах. Ми зібрали сильну команду тренерів і зробили так, щоб новачок не губився, а досвідчений спортсмен мав усе потрібне.</p>
+        <p style="color:#C9C9CE;margin-top:16px">У клубі є роздягальні з душовими, сауна, кавова зона та безкоштовне паркування для клієнтів.</p>
+        <div class="panel" style="margin-top:28px">
+          <h3>Що входить у карту</h3>
+          <ul>
+            <li>Тренажерний зал та кардіо-зона</li>
+            <li>Вступне заняття з тренером</li>
+            <li>Групові програми за розкладом</li>
+            <li>Сауна та рушники</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="napryamy" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Напрями тренувань</h2>
+          <p class="sub">Від першого кроку в зал до підготовки власних учнів.</p>
+        </div>
+        <a class="btn" href="#zapys">Спробувати безкоштовно</a>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="tag">Зал</span><h3>Силові тренування</h3><p>Вільні ваги, рами, платформи. Програма під вашу ціль.</p></div>
+        <div class="card"><span class="tag">Група</span><h3>Функціональний тренінг</h3><p>Петлі, канати, штанги. Інтенсивно і весело.</p></div>
+        <div class="card"><span class="tag">Група</span><h3>Кардіо-мікс</h3><p>Інтервали на веслувальних тренажерах і велоергометрах.</p></div>
+        <div class="card"><span class="tag">Студія</span><h3>Йога та мобільність</h3><p>Відновлення спини, розтяжка, спокійний темп.</p></div>
+        <div class="card"><span class="tag">Індивідуально</span><h3>Персональні тренування</h3><p>Один на один з тренером, у зручний для вас час.</p></div>
+        <div class="card"><span class="tag">Школа</span><h3>Навчання інструкторів</h3><p>Курси професійної підготовки тренерів із практикою.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="school" id="shkola">
+    <div class="school-bg">
+      <img src="img/coach-2.jpg" alt="Тренерка готується до станової тяги зі штангою">
+    </div>
+    <div class="wrap">
+      <a class="back" href="#top">← На головну</a>
+      <h2>Школа фітнесу — навчання фітнес-інструкторів та курси <span>професійної підготовки тренерів</span></h2>
+      <p>Теорія, практика в залі та розбір реальних клієнтів. Після курсу ви маєте програму власних занять, портфоліо і підтримку куратора протягом трьох місяців.</p>
+      <a class="btn" href="#zapys">Дізнатися про курс</a>
+    </div>
+  </section>
+
+  <section id="rozklad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Розклад групових занять</h2>
+          <p class="sub">Запис у застосунку або на ресепшні. Кількість місць обмежена. <span class="swipe">Гортайте таблицю →</span></p>
+        </div>
+      </div>
+      <div class="sched">
+        <table>
+          <tr><th>Час</th><th>Понеділок</th><th>Середа</th><th>П’ятниця</th><th>Субота</th></tr>
+          <tr><td>08:00</td><td>Йога</td><td>Кардіо-мікс</td><td>Йога</td><td>Функціонал</td></tr>
+          <tr><td>12:00</td><td>Мобільність</td><td>Стретчинг</td><td>Мобільність</td><td>Кардіо-мікс</td></tr>
+          <tr><td>18:30</td><td>Функціонал</td><td>Силова група</td><td>Кардіо-мікс</td><td>Йога</td></tr>
+          <tr><td>20:00</td><td>Силова група</td><td>Функціонал</td><td>Силова група</td><td>Вільний зал</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="treneri" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Тренери клубу</h2>
+          <p class="sub">18 сертифікованих тренерів. Ось четверо, з ким найчастіше починають.</p>
+        </div>
+      </div>
+      <div class="team">
+        <div class="coach">
+          <div class="ph"><span class="num">01</span><img src="img/coach-1.jpg" alt="Андрій Коваль, тренер із силових напрямів"></div>
+          <h3>Андрій Коваль</h3><span>Силові, 9 років досвіду</span>
+        </div>
+        <div class="coach">
+          <div class="ph"><span class="num">02</span><img src="img/coach-2.jpg" alt="Марія Левченко, тренерка функціоналу"></div>
+          <h3>Марія Левченко</h3><span>Функціонал, кардіо</span>
+        </div>
+        <div class="coach">
+          <div class="ph"><span class="num">03</span><img src="img/coach-3.jpg" alt="Ольга Тарасенко, тренерка персональних занять"></div>
+          <h3>Ольга Тарасенко</h3><span>Персональні, реабілітація</span>
+        </div>
+        <div class="coach">
+          <div class="ph"><span class="num">04</span><img src="img/coach-4.jpg" alt="Ірина Захарчук, тренерка йоги та мобільності"></div>
+          <h3>Ірина Захарчук</h3><span>Йога, мобільність</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tsiny" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Клубні карти</h2>
+          <p class="sub">Без стартового внеску. Заморозка та перенесення — за умовами карти.</p>
+        </div>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <span class="tag">Ранкова</span><div class="big">1 100 ₴</div>
+          <ul><li>Зал до 16:00</li><li>Групи за розкладом</li><li>1 місяць</li></ul>
+          <a class="btn" href="#zapys">Обрати</a>
+        </div>
+        <div class="plan hot">
+          <span class="tag">Популярна</span><div class="big">1 900 ₴</div>
+          <ul><li>Безліміт, увесь день</li><li>Усі групові програми</li><li>Сауна</li></ul>
+          <a class="btn" href="#zapys">Обрати</a>
+        </div>
+        <div class="plan">
+          <span class="tag">Річна</span><div class="big">16 900 ₴</div>
+          <ul><li>Безліміт на 12 місяців</li><li>2 персональні заняття</li><li>Заморозка до 30 днів</li></ul>
+          <a class="btn" href="#zapys">Обрати</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zapys" style="padding-top:0">
+    <div class="wrap two">
+      <div>
+        <h2>Запис на гостьовий візит</h2>
+        <p style="color:#C9C9CE;max-width:42ch;margin-top:20px">Залиште контакти, і адміністратор зателефонує протягом години в робочий час.</p>
+        <p style="color:var(--mute);font-size:13px;margin-top:24px">Щодня 07:00–23:00<br>вул. Рухова, 7 · Київ<br>(000) 000-00-00</p>
+      </div>
+      <div class="panel">
+        <h3>Ваші дані</h3>
+        <input class="field" id="n" placeholder="Ваше ім’я *" autocomplete="name">
+        <input class="field" id="p" placeholder="Телефон *" type="tel" autocomplete="tel">
+        <button class="btn" id="go" type="button">Записатися</button>
+        <div id="ok">Дякуємо! Ми зателефонуємо вам найближчим часом.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2>Часті питання</h2>
+      <div style="margin-top:26px">
+        <details><summary>Що взяти на перше заняття?</summary><p>Спортивний одяг і змінне взуття. Рушник і воду ми надамо.</p></details>
+        <details><summary>Чи можна заморозити карту?</summary><p>Так, на термін від 7 днів. Умови залежать від типу карти.</p></details>
+        <details><summary>Чи є заняття для новачків?</summary><p>Так, тренер проведе вступне заняття й підбере програму.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Щодня 07:00–23:00</span>
+  <span><a href="tel:+380000000000">(000) 000-00-00</a></span>
+  <span>© РУХ, демо-сайт</span>
+  <span class="credits">Фото: Unsplash / Wikimedia Commons (вільні ліцензії). Демонстраційний макет для портфоліо.</span>
+</footer>
+
+<script>
+document.getElementById('go').addEventListener('click', function () {
+  var n = document.getElementById('n').value.trim();
+  var p = document.getElementById('p').value.trim();
+  var ok = document.getElementById('ok');
+  ok.textContent = (n && p) ? 'Дякуємо! Ми зателефонуємо вам найближчим часом.' : 'Заповніть ім’я та телефон.';
+  ok.style.display = 'block';
+});
+</script>
+</body>
+</html>

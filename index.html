@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Олександр — портфоліо</title>
+<meta name="description" content="Портфоліо Олександра: автосервіс, фітнес-клуб і курс медитації. Три сайти в різних стилях, які відкриваються просто у браузері.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B09; --surface:#121210; --ink:#F4F1E6; --lime:#C7E655; --lime-deep:#A9CB3B;
+  --muted:#8F8F80; --line:#2A2A22; --white:#fff;
+  --wrap:1300px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.62 Manrope,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.mark,.btn,.tagline,.work-link,.num{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-weight:600;line-height:.92}
+::selection{background:var(--lime);color:#0B0B09}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--lime);color:#0B0B09;padding:12px 18px;z-index:100}
+.skip:focus{left:12px;top:12px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(11,11,9,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{height:74px;display:flex;align-items:center;gap:30px}
+.mark{display:inline-flex;align-items:center;gap:10px;font-size:23px;letter-spacing:.02em;text-decoration:none;line-height:1;color:var(--ink)}
+.mark::before{content:"";width:11px;height:11px;background:var(--lime);display:inline-block}
+.mark b{color:var(--muted);font-weight:400}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{font:600 11px Manrope;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:.72;transition:opacity .15s}
+nav a:hover{opacity:1;box-shadow:inset 0 -2px 0 var(--lime)}
+.h-status{display:flex;align-items:center;gap:9px;font:500 11px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.h-status i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(199,230,85,.16)}
+
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;min-height:clamp(640px,calc(100svh - 75px),900px);align-items:stretch}
+.hero-copy{padding:clamp(44px,7vh,96px) 40px clamp(44px,6vh,84px) 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.kicker{display:flex;align-items:center;gap:14px;font:600 11px Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.kicker::before{content:"";width:38px;height:1px;background:var(--lime)}
+h1{font-size:clamp(52px,7.2vw,112px);line-height:.86;letter-spacing:-.012em;margin:26px 0 28px;max-width:10ch}
+h1 em{font-style:normal;color:var(--lime)}
+.hero-sub{max-width:44ch;color:#B7B7A8;font-size:18px;margin-bottom:34px}
+.hero-sub b{font-weight:700;color:var(--ink)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:11px;background:var(--lime);color:#0B0B09;border:1px solid var(--lime);padding:16px 26px;text-decoration:none;font-size:14px;letter-spacing:.1em;transition:background .16s,color .16s,border-color .16s}
+.btn:hover{background:transparent;color:var(--lime)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(244,241,230,.32)}
+.btn.ghost:hover{background:var(--lime);color:#0B0B09;border-color:var(--lime)}
+.btn .arr{font-family:Manrope,sans-serif;font-weight:400;font-size:16px;line-height:1}
+.hero-meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hero-meta b{display:block;font:500 22px/1 Oswald,sans-serif;color:var(--ink);letter-spacing:.02em;margin-bottom:5px}
+
+/* hero panel */
+.hero-art{position:relative;background:var(--lime);color:#0B0B09;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(26px,3vw,46px);min-height:100%}
+.art-head{display:flex;justify-content:space-between;gap:16px;font:600 10px Manrope;letter-spacing:.2em;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid rgba(11,11,9,.32)}
+.art-list{display:flex;flex-direction:column;flex:1;justify-content:center}
+.art-list a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,1.6vw,20px);padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid rgba(11,11,9,.24);text-decoration:none;color:#0B0B09;transition:padding-left .18s}
+.art-list a:last-child{border-bottom:0}
+.art-list a:hover{padding-left:8px}
+.art-list .n{font:600 11px Manrope;letter-spacing:.1em;opacity:.55;align-self:center}
+.art-list .nm{display:block;font:600 clamp(30px,3.2vw,46px)/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.art-list .ct{display:block;font:600 10px Manrope;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:5px}
+.art-list .go{font:400 18px Manrope;opacity:.5;transition:opacity .18s,transform .18s}
+.art-list a:hover .go{opacity:1;transform:translate(3px,-3px)}
+.art-foot{display:flex;justify-content:space-between;gap:12px;font:600 10px Manrope;letter-spacing:.16em;text-transform:uppercase;opacity:.62}
+
+/* ticker */
+.ticker{background:var(--lime);color:#0B0B09;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--lime)}
+.ticker-track{display:inline-flex;animation:tick 34s linear infinite}
+.ticker span{font:500 13px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:11px 0}
+.ticker span::after{content:"/";margin:0 26px;color:rgba(11,11,9,.38)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* works */
+#works{padding:clamp(66px,9vw,116px) 0 clamp(40px,6vw,80px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;border-bottom:1px solid rgba(244,241,230,.28);padding-bottom:20px;margin-bottom:10px}
+.eyebrow{font:600 11px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+h2{font-size:clamp(38px,5.2vw,74px);line-height:.9;letter-spacing:-.01em}
+.sec-note{max-width:34ch;font-size:13px;line-height:1.5;color:var(--muted);text-align:right;padding-bottom:6px}
+
+.work{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4.4vw,72px);align-items:center;padding:clamp(30px,4.4vw,58px) 0;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.work-media{position:relative;display:block;overflow:hidden;background:#1A1A17;border:1px solid rgba(244,241,230,.16);text-decoration:none}
+.work-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.work-media:hover img{transform:scale(1.045)}
+.work-media .accent{position:absolute;left:0;right:0;bottom:0;height:9px;background:var(--accent);transition:height .2s}
+.work-media:hover .accent{height:14px}
+.work-media .open{position:absolute;right:14px;top:14px;background:rgba(11,11,9,.86);border:1px solid rgba(244,241,230,.28);color:var(--ink);padding:9px 13px;font:600 10px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+.work-media:hover .open,.work-media:focus-visible .open{opacity:1;transform:none}
+.work-media .open i{width:6px;height:6px;background:var(--accent)}
+
+.work-body{position:relative}
+.work-num{display:flex;align-items:center;gap:12px;font:500 12px Manrope;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.work-num::after{content:"";height:1px;width:46px;background:var(--accent)}
+.work h3{font-size:clamp(34px,3.8vw,56px);margin:14px 0 6px;letter-spacing:-.01em}
+.work .cat{font:600 11px Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.work p{max-width:44ch;color:#B4B4A6;font-size:16px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 24px;padding:0;list-style:none}
+.tags li{font:600 10px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:7px 10px}
+.work-link{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.1em;text-decoration:none;padding-bottom:5px;border-bottom:2px solid var(--accent)}
+.work-link .arr{transition:transform .18s}
+.work-link:hover .arr{transform:translate(3px,-3px)}
+.work:nth-child(even) .work-media{order:2}
+.work:nth-child(even) .work-body{order:1}
+
+/* statement */
+.statement{background:var(--lime);color:#0B0B09;padding:clamp(64px,9vw,118px) 0;position:relative;overflow:hidden}
+.statement .wrap{display:grid;grid-template-columns:14px 1fr auto;gap:clamp(24px,4vw,56px);align-items:center}
+.statement .bar{width:14px;height:100%;min-height:170px;background:#0B0B09}
+.statement p{font:500 clamp(26px,3.4vw,48px)/1.08 Oswald,sans-serif;text-transform:uppercase;max-width:24ch}
+.statement p span{background:#0B0B09;color:var(--lime);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.statement .note{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(11,11,9,.62);max-width:22ch;line-height:1.7}
+
+/* about */
+#about{padding:clamp(66px,9vw,118px) 0}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5.4vw,86px);align-items:start}
+.about-copy p{color:#B4B4A6;margin-top:18px;max-width:52ch}
+.about-copy p+p{margin-top:14px}
+.skills{list-style:none;padding:0;margin:6px 0 0;border-top:1px solid rgba(244,241,230,.28)}
+.skills li{display:flex;justify-content:space-between;gap:22px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:#DDDACD}
+.skills li span:last-child{font:600 10px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:3px}
+.demo-note{margin-top:26px;font-size:12px;line-height:1.6;color:var(--muted);max-width:46ch;padding-left:16px;border-left:2px solid var(--lime)}
+
+/* contact */
+#contact{background:var(--lime);color:#0B0B09;padding:clamp(66px,9vw,124px) 0 clamp(50px,7vw,90px)}
+.contact-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+.contact h2{font-size:clamp(48px,8.4vw,126px);line-height:.84;letter-spacing:-.015em;max-width:14ch}
+.contact .mail{display:inline-block;margin-top:clamp(44px,5vw,74px);font:500 clamp(22px,3.2vw,40px)/1 Oswald,sans-serif;text-transform:lowercase;text-decoration:none;border-bottom:3px solid #0B0B09;padding-bottom:8px;color:#0B0B09}
+.contact .mail:hover{color:#2F3A0D;border-color:#2F3A0D}
+.contact-side{max-width:30ch;font-size:14px;line-height:1.7;padding-top:8px}
+.contact-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:clamp(46px,6vw,80px);padding-top:18px;border-top:1px solid rgba(11,11,9,.35);font:600 10px Manrope;letter-spacing:.16em;text-transform:uppercase}
+.contact-row a{text-decoration:none;border-bottom:1px solid transparent}
+.contact-row a:hover{border-color:#0B0B09}
+.eyebrow.on-lime{color:#3C4413}
+
+/* footer */
+footer{background:#060605;color:#83837A;padding:38px 0;font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--ink);text-decoration:none}
+footer a:hover{color:var(--lime)}
+footer .credits{flex:0 0 100%;border-top:1px solid rgba(244,241,230,.12);padding-top:16px;font-size:11px;line-height:1.6;max-width:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  nav{display:none}
+  .h-status{margin-left:auto}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:clamp(44px,7vh,72px) 0 8px}
+  .hero-art{min-height:0;margin-top:18px;padding:clamp(24px,4vw,40px)}
+  .art-list a{padding:16px 0}
+  .about-grid{grid-template-columns:1fr;gap:34px}
+  .statement .wrap{grid-template-columns:14px 1fr;gap:26px}
+  .statement .note{grid-column:2}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 22px}
+  header .wrap{height:66px}
+  .h-status{display:none}
+  h1{font-size:clamp(44px,12vw,64px);line-height:.94;margin:20px 0 22px}
+  h2{font-size:clamp(32px,8.8vw,38px)}
+  .hero-sub{font-size:16px}
+  .hero-meta{gap:18px 26px;margin-top:32px}
+  .hero-meta b{font-size:19px}
+  .art-list .nm{font-size:28px}
+  .sec-head{align-items:flex-start}
+  .sec-note{text-align:left;max-width:46ch}
+  .work{grid-template-columns:1fr;gap:22px;padding:34px 0}
+  .work:nth-child(even) .work-media{order:0}
+  .work:nth-child(even) .work-body{order:0}
+  .work-media img{aspect-ratio:16/11}
+  .work h3{font-size:40px;margin-top:10px}
+  .statement .wrap{grid-template-columns:8px 1fr;gap:20px}
+  .statement .bar{min-height:0}
+  .statement .note{grid-column:2;margin-top:6px}
+  .contact h2{font-size:clamp(46px,15vw,76px)}
+  .contact-side{padding-top:0}
+  .contact .mail{font-size:24px;margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#works">Перейти до робіт</a>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">ОЛЕКСАНДР <b>/ ПОРТФОЛІО</b></a>
+    <nav aria-label="Головна навігація">
+      <a href="#works">Роботи</a>
+      <a href="#about">Підхід</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <div class="h-status"><i></i>Відкрито до проєктів</div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="kicker">Портфоліо · 2026</div>
+        <h1>Сайти, які<br><em>хочеться</em><br>гортати</h1>
+        <p class="hero-sub">Портфоліо Олександра: три демо-проєкти в різних стилях — автосервіс, фітнес-клуб і курс медитації. Кожен <b>відкривається окремою сторінкою</b> просто зараз.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#works">Дивитись роботи <span class="arr">↓</span></a>
+          <a class="btn ghost" href="#about">Про підхід</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>3</b>проєкти</div>
+          <div><b>100%</b>адаптив</div>
+          <div><b>0</b>залежностей від збірки</div>
+        </div>
+      </div>
+
+      <aside class="hero-art" aria-label="Колекція проєктів">
+        <div class="art-head"><span>Колекція</span><span>01 — 03</span></div>
+        <div class="art-list">
+          <a href="#work-auto">
+            <span class="n">01</span>
+            <span><span class="nm">МоторЛайн</span><span class="ct">Автосервіс</span></span>
+            <span class="go" aria-hidden="true">↘</span>
+          </a>
+          <a href="#work-fit">
+            <span class="n">02</span>
+            <span><span class="nm">РУХ</span><span class="ct">Фітнес-клуб</span></span>
+            <span class="go" aria-hidden="true">↘</span>
+          </a>
+          <a href="#work-med">
+            <span class="n">03</span>
+            <span><span class="nm">Тиша</span><span class="ct">Медитація</span></span>
+            <span class="go" aria-hidden="true">↘</span>
+          </a>
+        </div>
+        <div class="art-foot"><span>Три сайти — три настрої</span><span>↓</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Лендінги</span><span>Адаптивна верстка</span><span>Типографіка</span><span>Колаж</span><span>Форми</span><span>Мобільна версія</span>
+      <span>Лендінги</span><span>Адаптивна верстка</span><span>Типографіка</span><span>Колаж</span><span>Форми</span><span>Мобільна версія</span>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">01 — Роботи</div>
+          <h2>Обране</h2>
+        </div>
+        <p class="sec-note">Натисни на проєкт або на «Відкрити сайт» — сторінка відкриється в новій вкладці.</p>
+      </div>
+
+      <article class="work reveal" id="work-auto" style="--accent:#FF5B14">
+        <a class="work-media" href="avtoservis.html" target="_blank" rel="noopener" aria-label="Відкрити сайт МоторЛайн">
+          <img src="img/auto-hero.jpg" alt="Автосервіс МоторЛайн — темний hero з автомобілем у майстерні">
+          <span class="open">Відкрити <i></i></span>
+          <span class="accent"></span>
+        </a>
+        <div class="work-body">
+          <div class="work-num">01 · Автосервіс</div>
+          <h3>МоторЛайн</h3>
+          <div class="cat">Індустріальний лендінг</div>
+          <p>Темна майстерня, помаранчевий акцент і чесний кошторис: послуги, галерея робіт, ціни нарядом, запис на діагностику.</p>
+          <ul class="tags"><li>Landing</li><li>Dark UI</li><li>Форма запису</li></ul>
+          <a class="work-link" href="avtoservis.html" target="_blank" rel="noopener">Відкрити сайт <span class="arr">↗</span></a>
+        </div>
+      </article>
+
+      <article class="work reveal" id="work-fit" style="--accent:#FF3B2F">
+        <a class="work-media" href="fitness.html" target="_blank" rel="noopener" aria-label="Відкрити сайт РУХ">
+          <img src="img/fit-hero.jpg" alt="Фітнес-клуб РУХ — дівчина з резинкою у чорно-червоному hero" style="object-position:50% 6%">
+          <span class="open">Відкрити <i></i></span>
+          <span class="accent"></span>
+        </a>
+        <div class="work-body">
+          <div class="work-num">02 · Фітнес</div>
+          <h3>РУХ</h3>
+          <div class="cat">Клуб і школа тренерів</div>
+          <p>Контрастний чорно-червоний сайт: розклад групових занять, тренери, клубні карти й банер школи фітнес-інструкторів.</p>
+          <ul class="tags"><li>Landing</li><li>Editorial type</li><li>Розклад</li></ul>
+          <a class="work-link" href="fitness.html" target="_blank" rel="noopener">Відкрити сайт <span class="arr">↗</span></a>
+        </div>
+      </article>
+
+      <article class="work reveal" id="work-med" style="--accent:#A970FF">
+        <a class="work-media" href="medytatsiya.html" target="_blank" rel="noopener" aria-label="Відкрити сайт Тиша">
+          <img src="img/med-hero.jpg" alt="Курс медитації Тиша — фото людини в медитації">
+          <span class="open">Відкрити <i></i></span>
+          <span class="accent"></span>
+        </a>
+        <div class="work-body">
+          <div class="work-num">03 · Медитація</div>
+          <h3>Тиша</h3>
+          <div class="cat">Курс керованої медитації</div>
+          <p>Фіолетово-лаймовий лендінг із колажем: програма з семи уроків, аудіопрактики, відгуки та ціна курсу.</p>
+          <ul class="tags"><li>Landing</li><li>Collage</li><li>Мобільна верстка</li></ul>
+          <a class="work-link" href="medytatsiya.html" target="_blank" rel="noopener">Відкрити сайт <span class="arr">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap reveal">
+      <div class="bar" aria-hidden="true"></div>
+      <p>Кожен сайт — <span>окремий HTML-файл</span>. Без збірки, без фреймворків.</p>
+      <div class="note">Відкривається локально, тримається на CSS-сітках і живій типографіці.</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">02 — Підхід</div>
+          <h2>Спочатку сценарій</h2>
+        </div>
+        <p class="sec-note">Не «гарна картинка», а сторінка, яку людина розуміє з першого екрана.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>Збираю лендінги з нуля: структура, сітка, типографіка, адаптив. Спочатку — сценарій, за яким людина гортає сторінку, потім — візуальна мова під тему.</p>
+          <p>У цих трьох проєктах навмисно різні настрої: індустріальний автосервіс, контрастний фітнес і спокійна медитація. Спільне — швидкість, читабельність і акуратна мобільна версія.</p>
+          <p class="demo-note">Це демонстраційні макети. Назви, ціни, телефони й відгуки — вигадані; фото — з вільних джерел.</p>
+        </div>
+
+        <ul class="skills reveal" aria-label="Навички та інструменти">
+          <li>Семантичний HTML і доступність<span>Основа</span></li>
+          <li>CSS: сітки, типографіка, анімації<span>Верстка</span></li>
+          <li>Адаптив від 360 px до широких екранів<span>Mobile</span></li>
+          <li>Форми з валідацією та станами<span>UX</span></li>
+          <li>Локальні активи: фото, іконки, шрифти<span>Швидкість</span></li>
+          <li>Контраст, фокус, reduced motion<span>A11y</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-top">
+        <div class="reveal">
+          <div class="eyebrow on-lime">03 — Контакти</div>
+          <h2>Є ідея?<br>Давай зробимо</h2>
+          <a class="mail" href="mailto:oleksandr@example.com">oleksandr@example.com</a>
+        </div>
+        <p class="contact-side reveal">Відкритий до лендінгів, промо-сторінок і невеликих сайтів. Розкажи про задачу — повернусь із планом і термінами.</p>
+      </div>
+
+      <div class="contact-row">
+        <span>Україна · віддалено</span>
+        <a href="avtoservis.html" target="_blank" rel="noopener">Автосервіс ↗</a>
+        <a href="fitness.html" target="_blank" rel="noopener">Фітнес ↗</a>
+        <a href="medytatsiya.html" target="_blank" rel="noopener">Медитація ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Олександр · демо-портфоліо</span>
+    <span><a href="#top">Нагору ↑</a></span>
+    <div class="credits">Фото проєктів — Unsplash / Wikimedia Commons (вільні ліцензії). Шрифти — Google Fonts (Oswald, Manrope). Демонстраційні матеріали, не комерційна пропозиція.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
